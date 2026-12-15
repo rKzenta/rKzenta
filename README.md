@@ -8,7 +8,7 @@
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-<a href="https://rkzenta.github.io/#menu"><img src="assets/shelves.svg" width="100%" alt="The back bar, skills as bottles, strongest first: Cryptography, Win32, COM shell extensions, NativeAOT, Post-quantum crypto, C++, C#, .NET, ASP.NET Core, WPF, Avalonia, WinForms, Blazor, REST APIs, Telegram bots, Discord bots."></a>
+<a href="https://rkzenta.github.io/#menu"><img src="assets/shelves.svg" width="100%" alt="The back bar, skills as bottles: Cryptography, Win32, COM shell extensions, NativeAOT, Post-quantum crypto, C++, C#, .NET, ASP.NET Core, WPF, Avalonia, WinForms, Blazor, REST APIs, Telegram bots, Discord bots."></a>
 
 ### ✦ Bar tools
 

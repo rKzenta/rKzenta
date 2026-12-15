@@ -93,12 +93,24 @@ STYLE = """<style>
 </style>"""
 
 
-def svg(width, height, label, body, glow=4, radius=16):
+# The dialog box's frame stands 20 px inside its 1200 px picture; every other framed picture lines up with it.
+PAGE_W, MARGIN = 1200, 20
+
+
+def on_grid(width):
+    """The scale and transform that put a picture `width` wide between the dialog box's edges."""
+    scale = (PAGE_W - 2 * MARGIN) / width
+    return scale, f"translate({MARGIN} 0) scale({scale:.6f})"
+
+
+def svg(width, height, label, body, glow=4, radius=16, grid=True):
+    scale, transform = on_grid(width) if grid else (1, "")
+    outer_w, outer_h = PAGE_W if grid else width, round(height * scale, 2)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{outer_w}" height="{outer_h:g}" viewBox="0 0 {outer_w} {outer_h:g}" '
         f'role="img" aria-label="{escape(label, {chr(34): "&quot;"})}">{STYLE}<defs>{GLOW.format(glow)}'
         f'<clipPath id="frame"><rect width="{width}" height="{height}" rx="{radius}"/></clipPath></defs>'
-        f'<g clip-path="url(#frame)">{body}</g></svg>\n'
+        f'<g transform="{transform}"><g clip-path="url(#frame)">{body}</g></g></svg>\n'
     )
 
 
@@ -290,7 +302,7 @@ def dialog():
         f'<rect x="1126" y="222" width="12" height="12" fill="{PINK}" opacity="0"><animate attributeName="opacity" '
         f'values="0;1;1;0" keyTimes="0;0.01;0.5;0.51" begin="{begin:.2f}s" dur="1s" repeatCount="indefinite"/></rect>'
     )
-    return svg(1200, 270, "Vesper, the bartender: " + " ".join(lines), "".join(body), radius=0)
+    return svg(1200, 270, "Vesper, the bartender: " + " ".join(lines), "".join(body), radius=0, grid=False)
 
 
 def skills():
@@ -315,12 +327,11 @@ def two_lines(name, limit=14):
 
 
 def back_bar():
-    width, height, cell, scale = 1200, 640, 144, 3
+    width, height, cell, scale = 1200, 580, 144, 3
     body = [f'<rect width="{width}" height="{height}" fill="{BG}"/>']
     body.append(f'<g filter="url(#glow)">{pixel_text("THE BACK BAR", width / 2, 30, 5, INK, "middle")}</g>')
-    body.append(pixel_text("THE STRONGER, THE MORE FUNDAMENTAL", width / 2, 80, 2, "#a98aa4", "middle"))
     for index, row in enumerate(shelves()):
-        plank = 280 + index * 270
+        plank = 250 + index * 250
         x0 = (width - cell * len(row)) / 2
         for i, skill in enumerate(row):
             bottle = load(f"sprites/bottles/{skill['id']}.png")
@@ -339,12 +350,8 @@ def back_bar():
                     f'<text x="{cx:g}" y="{plank + 36 + n * 21}" text-anchor="middle" font-family="{MONO}" '
                     f'font-size="17" font-weight="700" fill="{TEXT}">{escape(part)}</text>'
                 )
-            body.append(
-                f'<text x="{cx:g}" y="{plank + 36 + len(names) * 21}" text-anchor="middle" font-family="{MONO}" '
-                f'font-size="15" fill="{VIOLET}">{skill["abv"]}%</text>'
-            )
     body.append(f'<rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" rx="15" fill="none" stroke="#2c1a40" stroke-width="3"/>')
-    label = "The back bar, skills as bottles: " + ", ".join(f"{s['name']} {s['abv']}%" for row in shelves() for s in row)
+    label = "The back bar, skills as bottles: " + ", ".join(s["name"] for row in shelves() for s in row)
     return svg(width, height, label, "".join(body))
 
 
@@ -399,11 +406,13 @@ def card_body(project):
 
 def slice_of(body, x, width, label):
     """A vertical slice of a card; slices keep one height when their README widths follow their own."""
+    scale, transform = on_grid(CARD_W)
+    height = round(CARD_H * scale, 2)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{CARD_H}" viewBox="{x} 0 {width} {CARD_H}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height:g}" viewBox="{x} 0 {width} {height:g}" '
         f'role="img" aria-label="{escape(label)}">{STYLE}<defs>{GLOW.format(4)}<clipPath id="frame">'
         f'<rect width="{CARD_W}" height="{CARD_H}" rx="16"/></clipPath></defs>'
-        f'<g clip-path="url(#frame)">{body}</g></svg>\n'
+        f'<g transform="{transform}"><g clip-path="url(#frame)">{body}</g></g></svg>\n'
     )
 
 
