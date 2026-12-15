@@ -155,14 +155,13 @@ def banner():
     body.append(
         '<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#05030a" stop-opacity="0.85"/>'
         '<stop offset="0.62" stop-color="#05030a" stop-opacity="0.45"/><stop offset="1" stop-color="#05030a" '
-        'stop-opacity="0"/></linearGradient><rect width="560" height="180" fill="url(#shade)"/>'
+        'stop-opacity="0"/></linearGradient><rect width="560" height="160" fill="url(#shade)"/>'
     )
     body.append(pixel_text("ALEX SEMACHKIN", 36, 26, 2, VIOLET))
     body.append(f'<g filter="url(#glow)">{pixel_text("rKzenta", 36, 52, 8, INK)}</g>')
     body.append(pixel_text(".NET DEVELOPER", 36, 124, 3, TEXT))
-    body.append(pixel_text("FROM UKRAINE", 36, 156, 2, TEXT))
     body.append(rain(width, height, 110, 1))
-    label = "rKzenta: Alex Semachkin, .NET developer from Ukraine"
+    label = "rKzenta: Alex Semachkin, .NET developer"
     return svg(width, height, label, "".join(body))
 
 
@@ -253,9 +252,9 @@ def visit():
         f'<rect y="{h - 190}" width="{w}" height="190" fill="url(#floor)"/>'
     )
     body.append(
-        f'<g class="blink"><rect x="34" y="34" width="150" height="62" fill="{BG}" fill-opacity="0.85"/>'
-        f'<g filter="url(#glow)"><rect x="34" y="34" width="150" height="62" fill="none" stroke="{CYAN}" '
-        f'stroke-width="3"/>{pixel_text("OPEN", 109, 47, 5, "#d5fbff", "middle")}</g></g>'
+        f'<g class="blink"><rect x="31" y="84" width="150" height="62" fill="{BG}" fill-opacity="0.85"/>'
+        f'<g filter="url(#glow)"><rect x="31" y="84" width="150" height="62" fill="none" stroke="{CYAN}" '
+        f'stroke-width="3"/>{pixel_text("OPEN", 106, 97, 5, "#d5fbff", "middle")}</g></g>'
     )
     body.append(f'<g filter="url(#glow)">{pixel_text("COME IN, THE BAR IS OPEN", w / 2, h - 116, 6, INK, "middle")}</g>')
     button = "▸ RKZENTA.GITHUB.IO"

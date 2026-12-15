@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://rkzenta.github.io/"><img src="assets/banner.svg" width="100%" alt="rKzenta: Alex Semachkin, .NET developer from Ukraine"></a>
+<a href="https://rkzenta.github.io/"><img src="assets/banner.svg" width="100%" alt="rKzenta: Alex Semachkin, .NET developer"></a>
 
 <img src="assets/dialog.svg" width="100%" alt="Vesper, the bartender: Late one, huh? Welcome to rKzenta's. Grab a stool. The boss is Alex, a .NET developer: mostly backends and cryptography. Now and then rKzenta mixes something more hands-on: a desktop tool, a shell extension, a chat bot.">
 
